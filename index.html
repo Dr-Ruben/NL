@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>EUFORIA.NL WORK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Squada+One&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+/* ── TOKENS ── */
+:root{
+  --c-teal:#4FA095;--c-navy:#153462;--c-sage:#6B8F5E;
+  --c-rust:#C0533A;--c-gold:#C9A84C;
+  --green:#2E7D32;--red:#B71C1C;--amber:#E5A800;
+  --font-display:"Squada One",sans-serif;
+  --font-body:"DM Sans",sans-serif;
+  --accent:var(--c-teal);
+  --density-xs:.25rem;--density-sm:.5rem;--density-md:.875rem;--density-lg:1.25rem;
+  --fsize-sm:.78rem;--fsize-md:.85rem;--fsize-lg:1rem;
+}
+
+/* ── DENSITY ── */
+[data-density="compact"]{--density-xs:.15rem;--density-sm:.3rem;--density-md:.55rem;--density-lg:.85rem;--fsize-sm:.72rem;--fsize-md:.78rem;--fsize-lg:.9rem}
+[data-density="spacious"]{--density-xs:.4rem;--density-sm:.75rem;--density-md:1.1rem;--density-lg:1.6rem;--fsize-sm:.82rem;--fsize-md:.9rem;--fsize-lg:1.05rem}
+
+/* ── ACCENT VARIANTS ── */
+[data-accent="navy"]{--accent:var(--c-navy)}
+[data-accent="sage"]{--accent:var(--c-sage)}
+[data-accent="rust"]{--accent:var(--c-rust)}
+[data-accent="gold"]{--accent:var(--c-gold)}
+
+/* ── FONT VARIANTS ── */
+[data-font="inter"]{--font-display:"Inter",sans-serif;--font-body:"Inter",sans-serif}
+[data-font="sora"]{--font-display:"Sora",sans-serif;--font-body:"Sora",sans-serif}
+[data-font="jakarta"]{--font-display:"Plus Jakarta Sans",sans-serif;--font-body:"Plus Jakarta Sans",sans-serif}
+
+/* ── THEMES ── */
+[data-theme="dark"]{
+  --bg:#0D1117;--bg2:#161B22;--bg3:#1C2333;--bg4:#21262D;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.14);
+  --text:#E6EDF3;--text2:#8B949E;--text3:#6E7681;
+  --card:#161B22;--input:#0D1117;--nav:rgba(13,17,23,.97);
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+[data-theme="light"]{
+  --bg:#F7F8FA;--bg2:#FFFFFF;--bg3:#EEF1F6;--bg4:#E4E8F0;
+  --border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.13);
+  --text:#111827;--text2:#4B5563;--text3:#9CA3AF;
+  --card:#FFFFFF;--input:#F7F8FA;--nav:rgba(247,248,250,.97);
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s;font-size:var(--fsize-md)}
+h1,h2,h3,.sq{font-family:var(--font-display);letter-spacing:.02em}
+button,input,select,textarea{font-family:var(--font-body)}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:52px;background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;gap:12px}
+.nav-brand{font-family:var(--font-display);font-size:1.1rem;color:var(--accent);letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+.nav-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{padding:5px 12px;font-size:.76rem;font-weight:500;border:none;border-radius:6px;background:transparent;color:var(--text2);cursor:pointer;transition:all .18s;white-space:nowrap;flex-shrink:0}
+.nav-tab:hover{background:var(--bg3);color:var(--text)}
+.nav-tab.active{background:var(--accent);color:#fff}
+.nav-right{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.sync-wrap{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;background:var(--bg3);border:1px solid var(--border)}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;transition:background .3s}
+.sync-dot.syncing{background:var(--amber);animation:pulse 1s infinite}
+.sync-dot.error{background:var(--red)}
+.sync-label{font-size:.68rem;font-weight:500;color:var(--text3);white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.icon-btn{width:32px;height:32px;border-radius:7px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .18s;flex-shrink:0}
+.icon-btn:hover{background:var(--bg4);color:var(--text)}
+
+/* ── UPDATE BANNER ── */
+.update-banner{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:400;background:var(--accent);color:#fff;padding:9px 18px;border-radius:8px;font-size:.82rem;font-weight:500;display:none;align-items:center;gap:10px;box-shadow:0 4px 20px rgba(0,0,0,.3);animation:slideUp .3s ease}
+.update-banner.show{display:flex}
+.update-banner button{padding:4px 12px;border-radius:5px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:.76rem;cursor:pointer;font-family:var(--font-body)}
+.update-banner button:hover{background:rgba(255,255,255,.25)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;z-index:500;padding:8px 14px;border-radius:7px;background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-size:.8rem;font-weight:500;transform:translateY(50px);opacity:0;transition:all .25s cubic-bezier(.4,0,.2,1);pointer-events:none;box-shadow:var(--shadow)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── MAIN ── */
+.main{padding-top:60px;min-height:100vh}
+.page{display:none;animation:fadeUp .2s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.container{max-width:1340px;margin:0 auto;padding:var(--density-lg)}
+
+/* ── SECTION TITLE ── */
+.sec-title{font-family:var(--font-display);font-size:1.35rem;color:var(--text);margin-bottom:var(--density-lg);display:flex;align-items:center;gap:8px}
+.sec-bar{width:3px;height:22px;background:var(--accent);border-radius:2px;flex-shrink:0}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:10px;padding:var(--density-lg);box-shadow:var(--shadow);border:1px solid var(--border)}
+
+/* ── METRICS ── */
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:var(--density-lg)}
+.metric{background:var(--card);border-radius:9px;padding:var(--density-md) var(--density-lg);box-shadow:var(--shadow);transition:transform .18s}
+.metric:hover{transform:translateY(-1px)}
+.metric-label{font-size:.67rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:4px}
+.metric-val{font-family:var(--font-display);font-size:1.8rem;color:var(--text);line-height:1.1}
+.metric-sub{font-size:.68rem;color:var(--text3);margin-top:2px}
+.mv-g .metric-val{color:var(--green)}
+.mv-a .metric-val{color:var(--accent)}
+.mv-r .metric-val{color:var(--red)}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:var(--fsize-sm)}
+.tbl th{padding:var(--density-sm) var(--density-md);text-align:left;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);border-bottom:1px solid var(--border2);background:var(--card);position:sticky;top:52px;z-index:5}
+.tbl td{padding:var(--density-sm) var(--density-md);border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:hover{background:var(--bg3)}
+.total-row td{background:var(--bg3);font-weight:600;border-top:2px solid var(--border2)}
+.num-g{color:var(--green);font-family:var(--font-display);font-size:.92rem}
+.num-a{color:var(--accent);font-family:var(--font-display);font-size:.92rem}
+.num-r{color:var(--red);font-family:var(--font-display);font-size:.92rem}
+.num-x{color:var(--text3);font-size:.82rem}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.66rem;font-weight:600;white-space:nowrap}
+.badge-type{display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;font-size:.63rem;font-weight:700;letter-spacing:.04em}
+.badge-nl{background:rgba(79,160,149,.15);color:var(--accent)}
+.badge-work{background:rgba(201,168,76,.15);color:var(--amber)}
+
+/* ── PROGRESS ── */
+.pbar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.pfill{height:100%;border-radius:2px;background:var(--accent);transition:width .5s ease}
+
+/* ── PILLS ── */
+.pills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:var(--density-lg)}
+.pill{padding:5px 12px;font-size:.74rem;font-weight:500;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .16s}
+.pill:hover{background:var(--bg3);color:var(--text)}
+.pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── CALENDARIO ── */
+.sem-block{margin-bottom:1.25rem}
+.sem-hdr{display:flex;align-items:center;justify-content:space-between;padding:var(--density-sm) var(--density-md);background:var(--card);border-radius:8px;cursor:pointer;transition:background .15s;border:1px solid var(--border)}
+.sem-hdr:hover{background:var(--bg3)}
+.sem-hdr.current{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+.sem-num{font-family:var(--font-display);font-size:.95rem;color:var(--text2)}
+.sem-hdr.current .sem-num{color:var(--accent)}
+.sem-tag{font-size:.6rem;font-weight:700;padding:2px 6px;border-radius:4px;background:var(--accent);color:#fff;margin-left:6px;letter-spacing:.05em}
+.sem-dates{font-size:.72rem;color:var(--text3);margin-left:6px}
+.sem-body{display:none;margin-top:5px}
+.sem-body.open{display:block}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day-head{text-align:center;padding:4px 2px;font-size:.63rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);background:var(--bg3);border-radius:5px 5px 0 0;border:1px solid var(--border);border-bottom:none}
+.day-head.today{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg3))}
+.day-body{border:1px solid var(--border);border-radius:0 0 6px 6px;min-height:68px;padding:3px;display:flex;flex-direction:column;gap:2px;background:var(--card)}
+.nl-chip{border-radius:4px;padding:3px 5px;font-size:.64rem;cursor:pointer;transition:opacity .15s;line-height:1.3}
+.nl-chip:hover{opacity:.78}
+.nl-chip-m{font-weight:700;font-size:.6rem;opacity:.8}
+.add-btn{width:100%;padding:3px;font-size:.62rem;border:1px dashed var(--border2);border-radius:3px;background:transparent;color:var(--text3);cursor:pointer;transition:all .16s;margin-top:2px}
+.add-btn:hover{background:var(--bg3);color:var(--accent);border-color:var(--accent)}
+.empty-day{color:var(--text3);font-size:.65rem;text-align:center;padding:8px 0;opacity:.4}
+
+/* ── DASHBOARD MARCA ── */
+.marca-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--density-lg)}
+.brand-pill{padding:6px 14px;font-size:.76rem;font-weight:500;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .16s}
+.brand-pill:hover{background:var(--bg3);color:var(--text)}
+.brand-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.brand-dashboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem}
+@media(max-width:900px){.brand-dashboard{grid-template-columns:1fr}}
+.brand-section{background:var(--card);border-radius:10px;padding:var(--density-lg);box-shadow:var(--shadow);border:1px solid var(--border)}
+.brand-section-title{font-family:var(--font-display);font-size:1rem;color:var(--text);margin-bottom:var(--density-md);padding-bottom:var(--density-sm);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.nl-detail-row{display:grid;grid-template-columns:110px 70px 1fr;gap:8px;align-items:center;padding:var(--density-xs) 0;border-bottom:1px solid var(--border);font-size:var(--fsize-sm)}
+.nl-detail-row:last-child{border-bottom:none}
+.tarea-item{display:flex;align-items:flex-start;gap:8px;padding:var(--density-xs) 0;border-bottom:1px solid var(--border);font-size:var(--fsize-sm)}
+.tarea-item:last-child{border-bottom:none}
+.tarea-check{width:16px;height:16px;border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:.6rem;color:#fff}
+.arrastre-block{background:color-mix(in srgb,var(--red) 8%,var(--card));border:1px solid color-mix(in srgb,var(--red) 25%,var(--border));border-radius:8px;padding:var(--density-md);margin-bottom:var(--density-md)}
+.arrastre-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--red);margin-bottom:var(--density-sm)}
+
+/* ── TAREAS ── */
+.t-toolbar{display:flex;gap:6px;margin-bottom:.85rem;flex-wrap:wrap;align-items:center}
+.t-filter{padding:4px 10px;font-size:.74rem;font-weight:500;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;transition:all .16s}
+.t-filter.active,.t-filter:hover{background:var(--bg3);color:var(--text)}
+.t-row{display:grid;grid-template-columns:130px 130px 110px 1fr 95px auto;gap:6px;align-items:center;padding:var(--density-sm) var(--density-md);background:var(--card);border-radius:7px;margin-bottom:4px;font-size:var(--fsize-sm);border:1px solid var(--border);transition:border-color .15s}
+.t-row:hover{border-color:var(--border2)}
+.t-row input,.t-row select{padding:4px 7px;border-radius:5px;border:1px solid var(--border);background:var(--input);color:var(--text);font-size:.76rem;width:100%;transition:border-color .15s}
+.t-row input:focus,.t-row select:focus{outline:none;border-color:var(--accent)}
+.del-btn{width:24px;height:24px;border-radius:5px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
+.del-btn:hover{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.add-row-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:7px;background:var(--accent);color:#fff;border:none;font-size:.8rem;font-weight:500;cursor:pointer;transition:opacity .16s,transform .14s;margin-top:6px}
+.add-row-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── MENSUAL ── */
+.marca-nl-block{background:var(--card);border-radius:9px;margin-bottom:8px;overflow:hidden;border:1px solid var(--border)}
+.mnl-hdr{display:flex;align-items:center;justify-content:space-between;padding:var(--density-sm) var(--density-md);background:var(--bg3);border-bottom:1px solid var(--border)}
+.mnl-name{font-family:var(--font-display);font-size:.9rem}
+.mnl-body{padding:var(--density-sm) var(--density-md)}
+.nl-add-row{display:grid;grid-template-columns:140px 105px 1fr auto;gap:5px;margin-top:var(--density-sm);padding-top:var(--density-sm);border-top:1px solid var(--border)}
+.nl-add-row select,.nl-add-row input{padding:5px 8px;border-radius:6px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.76rem;transition:border-color .15s}
+.nl-add-row select:focus,.nl-add-row input:focus{outline:none;border-color:var(--accent)}
+
+/* ── ANUAL ── */
+.anual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:1.5rem}
+.mes-card{background:var(--card);border-radius:9px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:var(--shadow);border:1px solid var(--border)}
+.mes-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.mes-card-hdr{padding:11px 14px;display:flex;align-items:center;justify-content:space-between}
+.mes-card-title{font-family:var(--font-display);font-size:.95rem;color:#fff}
+.mes-card-body{padding:10px 14px}
+
+/* ── CONFIG ── */
+.cfg-s{background:var(--card);border-radius:10px;padding:var(--density-lg);margin-bottom:.85rem;box-shadow:var(--shadow);border:1px solid var(--border)}
+.cfg-s h3{font-family:var(--font-display);font-size:.95rem;margin-bottom:.85rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.cfg-item{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border);margin-bottom:4px}
+.cfg-color{width:24px;height:24px;border-radius:5px;border:1px solid var(--border2);cursor:pointer;flex-shrink:0;transition:transform .14s}
+.cfg-color:hover{transform:scale(1.12)}
+.cfg-name{flex:1;font-size:.82rem;font-weight:500}
+.cfg-del{width:22px;height:22px;border-radius:4px;border:1px solid var(--border2);background:transparent;color:var(--text3);cursor:pointer;font-size:.72rem;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.cfg-del:hover{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.cfg-add{display:flex;gap:6px;margin-top:8px}
+.cfg-add input{flex:1;padding:6px 10px;border-radius:6px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.8rem}
+.cfg-add input:focus{outline:none;border-color:var(--accent)}
+.cfg-add-btn,.btn-p{padding:6px 14px;border-radius:6px;background:var(--accent);color:#fff;border:none;font-size:.8rem;font-weight:500;cursor:pointer;transition:opacity .16s}
+.cfg-add-btn:hover,.btn-p:hover{opacity:.88}
+.btn-s{padding:6px 12px;border-radius:6px;background:transparent;color:var(--text2);border:1px solid var(--border2);font-size:.8rem;cursor:pointer;transition:all .16s}
+.btn-s:hover{background:var(--bg3)}
+.btn-d{padding:6px 12px;border-radius:6px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);font-size:.8rem;cursor:pointer;margin-right:auto;transition:all .16s}
+.btn-d:hover{background:color-mix(in srgb,var(--red) 20%,transparent)}
+.obj-input{width:50px;padding:3px 6px;border-radius:5px;border:1px solid var(--border2);background:var(--input);color:var(--accent);font-family:var(--font-display);font-size:.9rem;text-align:center;transition:border-color .15s}
+.obj-input:focus{outline:none;border-color:var(--accent)}
+.week-inp{padding:5px 9px;border-radius:6px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.82rem;width:75px}
+.week-inp:focus{outline:none;border-color:var(--accent)}
+
+/* Font selector */
+.font-options{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.font-opt{padding:8px 12px;border-radius:7px;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;transition:all .16s;text-align:left}
+.font-opt.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg3))}
+.font-opt-name{font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:1px}
+.font-opt-preview{font-size:.7rem;color:var(--text3)}
+
+/* Accent selector */
+.accent-opts{display:flex;gap:8px;flex-wrap:wrap}
+.accent-opt{width:32px;height:32px;border-radius:8px;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid transparent}
+.accent-opt:hover{transform:scale(1.1)}
+.accent-opt.active{border-color:var(--text);box-shadow:0 0 0 2px var(--bg)}
+
+/* Density selector */
+.density-opts{display:flex;gap:6px}
+.density-opt{padding:6px 14px;border-radius:7px;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;font-size:.78rem;font-weight:500;color:var(--text2);transition:all .16s}
+.density-opt.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:1.35rem;width:345px;max-width:95vw;animation:slideUpM .2s ease}
+@keyframes slideUpM{from{transform:translateY(14px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:1rem}
+.mf{margin-bottom:10px}
+.mf label{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:4px}
+.mf input,.mf select{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.86rem;transition:border-color .15s}
+.mf input:focus,.mf select:focus{outline:none;border-color:var(--accent)}
+.modal-btns{display:flex;gap:6px;justify-content:flex-end;margin-top:.85rem}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ── MOB NAV ── */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:5px .75rem;gap:2px}
+.mob-btn{flex:1;padding:6px 2px;border-radius:6px;border:none;background:transparent;color:var(--text3);font-size:.56rem;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:all .16s}
+.mob-btn svg{width:18px;height:18px}
+.mob-btn.active{color:var(--accent)}
+
+@media(max-width:768px){
+  .nav-tabs{display:none}
+  .mob-nav{display:flex}
+  .main{padding-bottom:65px}
+  .cal-grid{grid-template-columns:repeat(4,1fr)}
+  .t-row{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+  .nl-add-row{grid-template-columns:1fr 1fr}
+  .anual-grid{grid-template-columns:1fr 1fr}
+  .font-options{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .cal-grid{grid-template-columns:repeat(2,1fr)}
+  .anual-grid{grid-template-columns:1fr}
+  .brand-dashboard{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">EUFORIA.NL</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('cal')">Calendario</button>
+    <button class="nav-tab" onclick="showPage('marca')">Por Marca</button>
+    <button class="nav-tab" onclick="showPage('tareas')">Tareas</button>
+    <button class="nav-tab" onclick="showPage('mensual')">Mensual</button>
+    <button class="nav-tab" onclick="showPage('anual')">Anual</button>
+    <button class="nav-tab" onclick="showPage('config')">Config</button>
+  </div>
+  <div class="nav-right">
+    <div class="sync-wrap"><div class="sync-dot" id="sdot"></div><span class="sync-label" id="slbl">Sync</span></div>
+    <button class="icon-btn" onclick="syncNow()" title="Guardar ahora">↻</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">☀</button>
+  </div>
+</nav>
+
+<!-- MOB NAV -->
+<div class="mob-nav">
+  <button class="mob-btn active" onclick="showPage('cal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cal</button>
+  <button class="mob-btn" onclick="showPage('marca')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Marca</button>
+  <button class="mob-btn" onclick="showPage('tareas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Tareas</button>
+  <button class="mob-btn" onclick="showPage('mensual')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Mensual</button>
+  <button class="mob-btn" onclick="showPage('anual')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Anual</button>
+  <button class="mob-btn" onclick="showPage('config')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Config</button>
+</div>
+
+<!-- UPDATE BANNER -->
+<div class="update-banner" id="update-banner">
+  Hay cambios nuevos disponibles
+  <button onclick="applyUpdate()">Actualizar ahora</button>
+  <button onclick="dismissUpdate()" style="background:transparent;border-color:rgba(255,255,255,.2)">Ignorar</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL NL -->
+<div class="modal-bg" id="nl-modal">
+  <div class="modal">
+    <h3 id="nl-modal-title">Nueva Newsletter</h3>
+    <div class="mf"><label>Marca</label><select id="nl-marca"></select></div>
+    <div class="mf"><label>Estado</label><select id="nl-estado"></select></div>
+    <div class="mf"><label>Nombre de la NL</label><input type="text" id="nl-nombre" placeholder="Nombre de la campaña..."></div>
+    <div class="modal-btns">
+      <button class="btn-d" id="nl-del" style="display:none" onclick="deleteNL()">Eliminar</button>
+      <button class="btn-s" onclick="closeModal('nl-modal')">Cancelar</button>
+      <button class="btn-p" onclick="saveNL()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- CALENDARIO -->
+<div class="page active" id="page-cal">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Calendario NL</div>
+  <div class="pills" id="cal-pills"></div>
+  <div id="cal-content"></div>
+</div>
+</div>
+
+<!-- POR MARCA -->
+<div class="page" id="page-marca">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Dashboard por Marca</div>
+  <div class="pills" id="brand-pills"></div>
+  <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap">
+    <div id="mes-brand-pills" class="pills" style="margin-bottom:0"></div>
+  </div>
+  <div id="brand-content"></div>
+</div>
+</div>
+
+<!-- TAREAS -->
+<div class="page" id="page-tareas">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Tareas</div>
+  <div class="t-toolbar">
+    <button class="t-filter active" onclick="filterT('all',this)">Todas</button>
+    <button class="t-filter" onclick="filterT('pend',this)">Pendientes</button>
+    <button class="t-filter" onclick="filterT('nl',this)">[NL]</button>
+    <button class="t-filter" onclick="filterT('work',this)">[WORK]</button>
+    <button class="t-filter" onclick="filterT('hoy',this)">Hoy</button>
+    <select id="t-marca-sel" onchange="renderTareas()" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:.74rem"></select>
+  </div>
+  <div id="tareas-list"></div>
+  <button class="add-row-btn" onclick="addTarea()">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Nueva tarea
+  </button>
+</div>
+</div>
+
+<!-- MENSUAL -->
+<div class="page" id="page-mensual">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Dashboard Mensual</div>
+  <div class="pills" id="mensual-pills"></div>
+  <div id="mensual-content"></div>
+</div>
+</div>
+
+<!-- ANUAL -->
+<div class="page" id="page-anual">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Dashboard Anual 2026</div>
+  <div class="metrics" id="anual-metrics"></div>
+  <div class="anual-grid" id="anual-cards"></div>
+  <div class="card" style="overflow-x:auto">
+    <table class="tbl"><thead><tr id="anual-thead"></tr></thead><tbody id="anual-tbody"></tbody></table>
+  </div>
+</div>
+</div>
+
+<!-- CONFIG -->
+<div class="page" id="page-config">
+<div class="container">
+  <div class="sec-title"><div class="sec-bar"></div>Configuración</div>
+
+  <div class="cfg-s">
+    <h3>Tipografía</h3>
+    <div class="font-options" id="font-opts"></div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Color de acento</h3>
+    <div class="accent-opts" id="accent-opts"></div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Densidad</h3>
+    <div class="density-opts" id="density-opts"></div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Semana actual</h3>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <label style="font-size:.8rem;color:var(--text2)">Número de semana:</label>
+      <input type="number" class="week-inp" id="week-inp" min="14" max="52" onchange="setCurrentWeek(this.value)">
+      <span style="font-size:.74rem;color:var(--text3)">Se resaltará en el calendario</span>
+    </div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Marcas</h3>
+    <div class="cfg-list" id="cfg-marcas"></div>
+    <div class="cfg-add">
+      <input type="text" id="new-marca" placeholder="Nueva marca..." onkeydown="if(event.key==='Enter')addMarca()">
+      <button class="cfg-add-btn" onclick="addMarca()">Añadir</button>
+    </div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Estados y colores</h3>
+    <div class="cfg-list" id="cfg-estados"></div>
+    <div class="cfg-add">
+      <input type="text" id="new-estado" placeholder="Nuevo estado...">
+      <input type="color" id="new-estado-col" value="#4FA095" style="width:38px;padding:2px;border-radius:5px;border:1px solid var(--border2);background:var(--bg2);cursor:pointer">
+      <button class="cfg-add-btn" onclick="addEstado()">Añadir</button>
+    </div>
+  </div>
+
+  <div class="cfg-s">
+    <h3>Objetivos mensuales</h3>
+    <p style="font-size:.76rem;color:var(--text3);margin-bottom:.85rem">NLs estimadas por marca y mes.</p>
+    <div id="cfg-obj" style="overflow-x:auto"></div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:.5rem">
+    <button class="btn-s" onclick="loadFromCloud()">Recargar desde nube</button>
+    <button class="btn-p" onclick="saveAll()">Guardar todo</button>
+  </div>
+</div>
+</div>
+
+</main>
+
+<script>
+window.onerror=function(msg,src,line,col,err){
+  document.getElementById("cal-content").innerHTML='<div style="color:#B71C1C;padding:1rem;font-size:.85rem;background:#B71C1C11;border-radius:8px;margin:1rem"><strong>Error JS:</strong> '+msg+' (línea '+line+')<br><small>'+src+'</small></div>';
+  return false;
+};
+const API="https://script.google.com/macros/s/AKfycbxLde2q-geUMH4IyIdQhoDlUYY_1BcTpKvRSD0Nx9O2SUhtd5HdeEDiOunOB5xSyF_9DA/exec";
+const MESES=["MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"];
+const DIAS_F=["LUNES","MARTES","MIÉRCOLES","JUEVES","VIERNES","SÁBADO","DOMINGO"];
+const DIAS_C=["LUN","MAR","MIÉ","JUE","VIE","SÁB","DOM"];
+const E_HECHO=["CHECK","LISTO"];
+const MES_COLORS=["#C0533A","#2D8275","#4FA095","#4D7A5E","#153462","#7A5E9E","#C9A84C","#2E7D32"];
+const FONTS=[
+  {id:"default",name:"Squada One / DM Sans",preview:"Aa Bb — Display + Body"},
+  {id:"inter",name:"Inter",preview:"Aa Bb — Clean & Neutral"},
+  {id:"sora",name:"Sora",preview:"Aa Bb — Geometric Modern"},
+  {id:"jakarta",name:"Plus Jakarta Sans",preview:"Aa Bb — Warm SaaS"}
+];
+const ACCENTS=[
+  {id:"teal",color:"#4FA095",label:"Teal"},
+  {id:"navy",color:"#153462",label:"Navy"},
+  {id:"sage",color:"#6B8F5E",label:"Sage"},
+  {id:"rust",color:"#C0533A",label:"Rust"},
+  {id:"gold",color:"#C9A84C",label:"Gold"}
+];
+
+function getWeeks(){
+  const w=[],base=new Date(2026,4,18);
+  for(let n=21;n<=52;n++){
+    const l=new Date(base);l.setDate(base.getDate()+(n-21)*7);
+    if(l.getFullYear()>2026)break;
+    const d=[];for(let i=0;i<7;i++){const x=new Date(l);x.setDate(l.getDate()+i);d.push(x);}
+    const mn=l.getMonth()+1;
+    const mes=["","","","","","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"][mn]||"";
+    w.push({num:n,lunes:l,dias:d,mes});
+  }
+  return w;
+}
+const WEEKS=getWeeks();
+function fmt(d){return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");}
+function mesOf(d){if(!d)return"";return["","","","","","MAYO","JUNIO","JULIO","AGOSTO","SEPTIEMBRE","OCTUBRE","NOVIEMBRE","DICIEMBRE"][d.getMonth()+1]||"";}
+function prevMes(mes){const i=MESES.indexOf(mes);return i>0?MESES[i-1]:null;}
+function nlKey(s,d){return s+"_"+d;}
+
+// ── STATE ──
+const DEF_ESTADOS=[
+  {id:"CHECK",label:"CHECK",bg:"#2E7D32",fg:"#fff"},
+  {id:"PENDIENTE",label:"PENDIENTE",bg:"#7A9E87",fg:"#fff"},
+  {id:"FALTA",label:"FALTA CORRECCIONES",bg:"#C0533A",fg:"#fff"},
+  {id:"PROGRESO",label:"EN PROGRESO",bg:"#C9A84C",fg:"#1a1a1a"},
+  {id:"FUEGO",label:"FUEGO MAXIMO",bg:"#B71C1C",fg:"#fff"},
+  {id:"REVISION",label:"REVISIÓN",bg:"#4FA095",fg:"#fff"},
+  {id:"LISTO",label:"LISTO PARA SUBIR",bg:"#153462",fg:"#fff"},
+  {id:"PARADO",label:"PARADO",bg:"#4A4A4A",fg:"#fff"},
+  {id:"DELEGADO",label:"HECTOR / CLAUDIA",bg:"#7A5E9E",fg:"#fff"},
+  {id:"NEXT",label:"NEXT",bg:"#D4893A",fg:"#fff"},
+];
+const DEF_MARCAS=["IC","CANALLITA","WILD BALANCE","FLIPPO","EL ENEMIGO","AMB VINOS","FANTE","AKON","TIENDACABLES","TRIBUJITO","MINIBRICKS","24BUILDS","POWERBUILD","DE LA MUR","MAVERICKS EU","MAVERICKS US","MAVERICKS BR","BEER REPUBLIC","ALUNA","ONE DILEMMA","SWEED SEEDS","OASIS","GREEN CORNERSS","MIGRA"];
+const IMP_NLS={"14_LUNES": [{"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Festivos Semana Santa"}, {"marca": "24BUILDS", "estado": "CHECK", "nombre": "Italian V6"}], "14_MARTES": [{"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Aviso Tarifa"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Suscriptores"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "No suscriptores"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Club AMB suscrip"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Instagram"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Bog Primavera"}], "14_MIÉRCOLES": [{"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Barefoot Victoria"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Email One Product"}], "14_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Ssemanal"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Tercer Seguimiento FLIPPO 9"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Tercer Seguimiento FLIPPO 14"}], "14_VIERNES": [{"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Club AMB No subs"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}], "14_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL Suscriptores"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "NL Informativa"}, {"marca": "24BUILDS", "estado": "CHECK", "nombre": "Formula One"}, {"marca": "MINIBRICKS", "estado": "CHECK", "nombre": "Explorer Car"}], "14_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "Feliz domingo de resurrección"}, {"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Chalecos Verano"}, {"marca": "POWERBUILD", "estado": "CHECK", "nombre": "930 Clasic"}], "15_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}], "15_MARTES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Instagram"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Ganador de Abadia"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "BARF INICIACION -30%"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "PROMO del mes"}, {"marca": "EL ENEMIGO", "estado": "PARADO", "nombre": "Historia de next NL"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL NO Suscriptores"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Email Anuncio 1"}], "15_MIÉRCOLES": [{"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Email One Product"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "BARF INICIACION -30%"}], "15_JUEVES": [{"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Calzado Futbol"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "NL Semanal"}], "15_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL Suscriptores"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Blog"}], "15_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "NL Informativa"}], "15_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "BARF INICIACION -30%"}], "16_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Anuncio 2"}], "16_MARTES": [{"marca": "FANTE", "estado": "CHECK", "nombre": "3 emails de promo"}, {"marca": "EL ENEMIGO", "estado": "PARADO", "nombre": "Historia de next NL"}, {"marca": "POWERBUILD", "estado": "CHECK", "nombre": "Preo Order Truck"}, {"marca": "24BUILDS", "estado": "CHECK", "nombre": "Cyber Truck"}], "16_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "NL Toallas"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL NO Suscriptores"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Pescado"}], "16_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Dia del Malbec"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL Suscriptores"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Anunciar evento Vitoria"}], "16_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}, {"marca": "EL ENEMIGO", "estado": "PENDIENTE", "nombre": "NL Informativa"}], "16_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}], "17_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}, {"marca": "MINIBRICKS", "estado": "CHECK", "nombre": "British Classic Off-Roader."}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Presentacion Rebranding + \nNuevo Sabor"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL NO Suscriptores"}, {"marca": "24BUILDS", "estado": "CHECK", "nombre": "R35 Widebody"}], "17_MARTES": [{"marca": "FANTE", "estado": "CHECK", "nombre": "PROMO del mes"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Historia de next NL"}, {"marca": "POWERBUILD", "estado": "CHECK", "nombre": "Pre Order Garage"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Email Blog"}], "17_MIÉRCOLES": [{"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "NUEVO COCINADO"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Pre order"}], "17_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Email One Product"}, {"marca": "POWERBUILD", "estado": "CHECK", "nombre": "Mystery Box"}], "17_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL Suscriptores"}, {"marca": "AMB VINOS", "estado": "PARADO", "nombre": "Bodega Mauro"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Recordatorio de congress"}, {"marca": "24BUILDS", "estado": "CHECK", "nombre": "Ever Car Model"}], "17_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "NL Informativa"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Aviso Festivo"}], "17_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Aviso Sorteo"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}], "18_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "NL NO Suscriptores"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}], "18_MARTES": [{"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "NUEVOS TOPPERS"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Historia de next NL"}], "18_MIÉRCOLES": [{"marca": "AMB VINOS", "estado": "PARADO", "nombre": "Club AMB Subs"}, {"marca": "AKON", "estado": "CHECK", "nombre": "Evento SOLA valencia 7 -10"}, {"marca": "MINIBRICKS", "estado": "CHECK", "nombre": "FJ Cruiser"}], "18_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "AMB VINOS", "estado": "PARADO", "nombre": "Club AMB No Subs"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "NUEVOS TOPPERS"}, {"marca": "FANTE", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Email One Product"}, {"marca": "POWERBUILD", "estado": "CHECK", "nombre": "FJ Cruiser"}, {"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Dia de la madre"}], "18_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Dia de la mardre"}], "18_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}, {"marca": "EL ENEMIGO", "estado": "PARADO", "nombre": "NL Informativa"}], "18_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Dia de la mardre"}], "19_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}], "19_MARTES": [{"marca": "FANTE", "estado": "PARADO", "nombre": "4ta historia fante"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Reserva Fin del munfo"}], "19_MIÉRCOLES": [{"marca": "AKON", "estado": "CHECK", "nombre": "Recordatorio SOMA"}, {"marca": "WILD BALANCE", "estado": "PARADO", "nombre": "Promo cocinado"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Pago de Carraovejas"}], "19_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Construccion"}], "19_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Carrusel"}, {"marca": "EL ENEMIGO", "estado": "PENDIENTE", "nombre": "Maridaje"}], "19_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Club amb"}], "19_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Promo cocinado"}], "20_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Weinert Malbec"}], "20_MARTES": [{"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Anuncio de Sorteo Julio Pariente"}], "20_MIÉRCOLES": [{"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Puzzles"}, {"marca": "AKON", "estado": "CHECK", "nombre": "NL de Blog"}], "20_JUEVES": [{"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Carrusel"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Ternera"}], "20_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "club amb"}], "20_SÁBADO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Video Instagram"}], "20_DOMINGO": [{"marca": "IC", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "NL Semanal"}, {"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Día de Internet"}], "21_LUNES": [{"marca": "IC", "estado": "CHECK", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Post Instagram"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "2do email de jose pariente"}, {"marca": "EL ENEMIGO", "estado": "CHECK", "nombre": "Col di Manza"}, {"marca": "FLIPPO", "estado": "CHECK", "nombre": "Dia de museos"}], "21_MIÉRCOLES": [{"marca": "TRIBUJITO", "estado": "CHECK", "nombre": "Semana de la Naturaleza"}, {"marca": "AKON", "estado": "CHECK", "nombre": "NL de Blog"}, {"marca": "CANALLITA", "estado": "CHECK", "nombre": "Gemelos"}], "21_JUEVES": [{"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "WILD BALANCE", "estado": "CHECK", "nombre": "Especial buen tiempo"}], "21_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "EL ENEMIGO", "estado": "PENDIENTE", "nombre": "Maridaje"}], "21_SÁBADO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "PENDIENTE", "nombre": "Video Instagram"}], "21_DOMINGO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "TRIBUJITO", "estado": "DELEGADO", "nombre": "Patines y bicis"}], "22_LUNES": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "PENDIENTE", "nombre": "Post Instagram"}, {"marca": "EL ENEMIGO", "estado": "DELEGADO", "nombre": "Zaha Chardonnay"}], "22_MIÉRCOLES": [{"marca": "WILD BALANCE", "estado": "PENDIENTE", "nombre": "Envío gratis"}, {"marca": "AMB VINOS", "estado": "CHECK", "nombre": "Ultimo llamado de Sorteo Julio Pariente"}, {"marca": "AKON", "estado": "DELEGADO", "nombre": "NL de Blog"}], "22_JUEVES": [{"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "FANTE", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "TRIBUJITO", "estado": "DELEGADO", "nombre": "Día Mundial del Juego"}], "22_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}], "22_SÁBADO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "PENDIENTE", "nombre": "Video Instagram"}], "22_DOMINGO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}], "23_LUNES": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL semanal"}, {"marca": "TIENDACABLES", "estado": "PENDIENTE", "nombre": "Post Instagram"}, {"marca": "AMB VINOS", "estado": "PENDIENTE", "nombre": "Ganador del sorteo"}, {"marca": "EL ENEMIGO", "estado": "DELEGADO", "nombre": "Tukma Reserva"}], "23_JUEVES": [{"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "FANTE", "estado": "PENDIENTE", "nombre": "NL Semanal"}], "23_VIERNES": [{"marca": "TIENDACABLES", "estado": "CHECK", "nombre": "Blog"}, {"marca": "EL ENEMIGO", "estado": "PENDIENTE", "nombre": "Maridaje"}], "23_SÁBADO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "TIENDACABLES", "estado": "PENDIENTE", "nombre": "Video Instagram"}], "23_DOMINGO": [{"marca": "IC", "estado": "PENDIENTE", "nombre": "NL Semanal"}, {"marca": "CANALLITA", "estado": "PENDIENTE", "nombre": "NL Semanal"}]};
+const IMP_TAREAS=[{"id": 1700000000003, "marca": "Estado", "estado": "PENDIENTE", "tarea": "Marca", "fecha": "", "comentario": "FECHA DE FINALIZACION DE TAREA"}, {"id": 1700000000004, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000005, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000006, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": ""}, {"id": 1700000000007, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": ""}, {"id": 1700000000008, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000009, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000010, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000011, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000012, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000013, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000014, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000015, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000016, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000017, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": ""}, {"id": 1700000000018, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000019, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "GREEN CORNERSS", "fecha": "", "comentario": ""}, {"id": 1700000000020, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": ""}, {"id": 1700000000021, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000022, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000023, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": ""}, {"id": 1700000000024, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": ""}, {"id": 1700000000025, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": ""}, {"id": 1700000000026, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000027, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000028, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MIGRA", "fecha": "", "comentario": ""}, {"id": 1700000000029, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000030, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000031, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000032, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000033, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MIGRA", "fecha": "", "comentario": ""}, {"id": 1700000000034, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": ""}, {"id": 1700000000035, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": ""}, {"id": 1700000000036, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": ""}, {"id": 1700000000037, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": ""}, {"id": 1700000000038, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": ""}, {"id": 1700000000039, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000040, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000041, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000042, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000043, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000044, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000045, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000046, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000047, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000048, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000049, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000050, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000051, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000052, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": ""}, {"id": 1700000000053, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000054, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000055, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000056, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000057, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000058, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000059, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000060, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "GREEN CORNERSS", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000061, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000062, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000063, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000064, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000065, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000066, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000067, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000068, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000069, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000070, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000071, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000072, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000073, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000074, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000075, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000076, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000077, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000078, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000079, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000080, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000081, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000082, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000083, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000084, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000085, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000086, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-03-24 00:00:00"}, {"id": 1700000000087, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALL", "fecha": "", "comentario": "2026-03-25 00:00:00"}, {"id": 1700000000088, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000089, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000090, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-02 00:00:00"}, {"id": 1700000000091, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000092, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-04-02 00:00:00"}, {"id": 1700000000093, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000094, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000095, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000096, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-03 00:00:00"}, {"id": 1700000000097, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-01 00:00:00"}, {"id": 1700000000098, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000099, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000100, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000101, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-03-31 00:00:00"}, {"id": 1700000000102, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-03-31 00:00:00"}, {"id": 1700000000103, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000104, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-03-26 00:00:00"}, {"id": 1700000000105, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-01 00:00:00"}, {"id": 1700000000106, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-01 00:00:00"}, {"id": 1700000000107, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000108, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-04-30 00:00:00"}, {"id": 1700000000109, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-30 00:00:00"}, {"id": 1700000000110, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000111, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000112, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000113, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000114, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000115, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-03-27 00:00:00"}, {"id": 1700000000116, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-03-28 00:00:00"}, {"id": 1700000000117, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-03-28 00:00:00"}, {"id": 1700000000118, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000119, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-03-31 00:00:00"}, {"id": 1700000000120, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-03-29 00:00:00"}, {"id": 1700000000121, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-03 00:00:00"}, {"id": 1700000000122, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-04-01 00:00:00"}, {"id": 1700000000123, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000124, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-03-30 00:00:00"}, {"id": 1700000000125, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000126, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-03-31 00:00:00"}, {"id": 1700000000127, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-02 00:00:00"}, {"id": 1700000000128, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-03-31 00:00:00"}, {"id": 1700000000129, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-06 00:00:00"}, {"id": 1700000000130, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000131, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-02 00:00:00"}, {"id": 1700000000132, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000133, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000134, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000135, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000136, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000137, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS EU", "fecha": "", "comentario": "2026-04-06 00:00:00"}, {"id": 1700000000138, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-03 00:00:00"}, {"id": 1700000000139, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000140, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000141, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000142, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-06 00:00:00"}, {"id": 1700000000143, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000144, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-04 00:00:00"}, {"id": 1700000000145, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000146, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-08 00:00:00"}, {"id": 1700000000147, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000148, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": ""}, {"id": 1700000000149, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000150, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-17 00:00:00"}, {"id": 1700000000151, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000152, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-04-08 00:00:00"}, {"id": 1700000000153, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-04-08 00:00:00"}, {"id": 1700000000154, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-08 00:00:00"}, {"id": 1700000000155, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000156, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000157, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000158, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-05 00:00:00"}, {"id": 1700000000159, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000160, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-06 00:00:00"}, {"id": 1700000000161, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-04-06 00:00:00"}, {"id": 1700000000162, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000163, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000164, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000165, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000166, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000167, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000168, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000169, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000170, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000171, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000172, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000173, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000174, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000175, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000176, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000177, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000178, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "OASIS", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000179, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000180, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS EU", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000181, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS US", "fecha": "", "comentario": "2026-04-07 00:00:00"}, {"id": 1700000000182, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000183, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000184, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000185, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000186, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-08 00:00:00"}, {"id": 1700000000187, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000188, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-10 00:00:00"}, {"id": 1700000000189, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000190, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000191, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000192, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000193, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000194, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-09 00:00:00"}, {"id": 1700000000195, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000196, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000197, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000198, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000199, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000200, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000201, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000202, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-04-19 00:00:00"}, {"id": 1700000000203, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-10 00:00:00"}, {"id": 1700000000204, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000205, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000206, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-12 00:00:00"}, {"id": 1700000000207, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-10 00:00:00"}, {"id": 1700000000208, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-11 00:00:00"}, {"id": 1700000000209, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-13 00:00:00"}, {"id": 1700000000210, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000211, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000212, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "CREATIVE ADS", "fecha": "", "comentario": ""}, {"id": 1700000000213, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000214, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000215, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000216, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-04-22 00:00:00"}, {"id": 1700000000217, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000218, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-14 00:00:00"}, {"id": 1700000000219, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000220, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000221, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS EU", "fecha": "", "comentario": ""}, {"id": 1700000000222, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000223, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000224, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000225, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000226, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000227, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000228, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000229, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-19 00:00:00"}, {"id": 1700000000230, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-24 00:00:00"}, {"id": 1700000000231, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-18 00:00:00"}, {"id": 1700000000232, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-20 00:00:00"}, {"id": 1700000000233, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000234, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000235, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000236, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000237, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000238, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000239, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000240, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000241, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000242, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000243, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000244, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000245, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "SWEED SEEDS", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000246, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "BEER REPUBLIC", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000247, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "BEER REPUBLIC", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000248, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000249, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000250, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-04-24 00:00:00"}, {"id": 1700000000251, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-23 00:00:00"}, {"id": 1700000000252, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-25 00:00:00"}, {"id": 1700000000253, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-30 00:00:00"}, {"id": 1700000000254, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-01 00:00:00"}, {"id": 1700000000255, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-12 00:00:00"}, {"id": 1700000000256, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-04-27 00:00:00"}, {"id": 1700000000257, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-04-27 00:00:00"}, {"id": 1700000000258, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS EU", "fecha": "", "comentario": "2026-05-03 00:00:00"}, {"id": 1700000000259, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS US", "fecha": "", "comentario": "2026-05-03 00:00:00"}, {"id": 1700000000260, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "MAVERICKS BR", "fecha": "", "comentario": "2026-05-03 00:00:00"}, {"id": 1700000000261, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-04-24 00:00:00"}, {"id": 1700000000262, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-04-24 00:00:00"}, {"id": 1700000000263, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-04-27 00:00:00"}, {"id": 1700000000264, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-04-27 00:00:00"}, {"id": 1700000000265, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-04-24 00:00:00"}, {"id": 1700000000266, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000267, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-04-27 00:00:00"}, {"id": 1700000000268, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000269, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000270, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000271, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000272, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000273, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000274, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000275, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000276, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000277, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000278, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000279, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000280, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000281, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000282, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000283, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000284, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000285, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": "2026-05-01 00:00:00"}, {"id": 1700000000286, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-01 00:00:00"}, {"id": 1700000000287, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-04-28 00:00:00"}, {"id": 1700000000288, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-29 00:00:00"}, {"id": 1700000000289, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-04-30 00:00:00"}, {"id": 1700000000290, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FANTE", "fecha": "", "comentario": "2026-05-10 00:00:00"}, {"id": 1700000000291, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000292, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000293, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-10 00:00:00"}, {"id": 1700000000294, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000295, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": "2026-05-08 00:00:00"}, {"id": 1700000000296, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000297, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000298, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-08 00:00:00"}, {"id": 1700000000299, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000300, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-06 00:00:00"}, {"id": 1700000000301, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-04 00:00:00"}, {"id": 1700000000302, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000303, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-05-05 00:00:00"}, {"id": 1700000000304, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "DE LA MUR", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000305, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-05-11 00:00:00"}, {"id": 1700000000306, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000307, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000308, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000309, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-07 00:00:00"}, {"id": 1700000000310, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000311, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000312, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000313, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000314, "marca": "PARADO", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000315, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000316, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-13 00:00:00"}, {"id": 1700000000317, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000318, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": "2026-05-13 00:00:00"}, {"id": 1700000000319, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": ""}, {"id": 1700000000320, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-05-13 00:00:00"}, {"id": 1700000000321, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000322, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MINIBRICKS", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000323, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "24BUILDS", "fecha": "", "comentario": ""}, {"id": 1700000000324, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000325, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-13 00:00:00"}, {"id": 1700000000326, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000327, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000328, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000329, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000330, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000331, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000332, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": "2026-05-14 00:00:00"}, {"id": 1700000000333, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "BEER REPUBLIC", "fecha": "", "comentario": ""}, {"id": 1700000000334, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000335, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": "2026-05-15 00:00:00"}, {"id": 1700000000336, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": "2026-05-16 00:00:00"}, {"id": 1700000000337, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": "2026-05-16 00:00:00"}, {"id": 1700000000338, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": "2026-05-16 00:00:00"}, {"id": 1700000000339, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": "2026-05-18 00:00:00"}, {"id": 1700000000340, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": "2026-05-18 00:00:00"}, {"id": 1700000000341, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS US", "fecha": "", "comentario": ""}, {"id": 1700000000342, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000343, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000344, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000345, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": ""}, {"id": 1700000000346, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": ""}, {"id": 1700000000347, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ALUNA", "fecha": "", "comentario": ""}, {"id": 1700000000348, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000349, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "TRIBUJITO", "fecha": "", "comentario": ""}, {"id": 1700000000350, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000351, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "BEER REPUBLIC", "fecha": "", "comentario": ""}, {"id": 1700000000352, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "POWERBUILD", "fecha": "", "comentario": ""}, {"id": 1700000000353, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000354, "marca": "EN PROGRESO", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000355, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000356, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": ""}, {"id": 1700000000357, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}, {"id": 1700000000358, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": "2026-05-19 00:00:00"}, {"id": 1700000000359, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000360, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000361, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "WILD BALANCE", "fecha": "", "comentario": ""}, {"id": 1700000000362, "marca": "LISTO PARA SUBIR", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000363, "marca": "FUEGO MAXIMO", "estado": "PENDIENTE", "tarea": "TIENDACABLES", "fecha": "", "comentario": ""}, {"id": 1700000000364, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "ONE DILEMMA", "fecha": "", "comentario": ""}, {"id": 1700000000365, "marca": "LISTO PARA SUBIR", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000366, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "FLIPPO", "fecha": "", "comentario": ""}, {"id": 1700000000367, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS BR", "fecha": "", "comentario": ""}, {"id": 1700000000368, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "MAVERICKS BR", "fecha": "", "comentario": ""}, {"id": 1700000000369, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "AMB VINOS", "fecha": "", "comentario": ""}, {"id": 1700000000370, "marca": "CHECK", "estado": "PENDIENTE", "tarea": "IC", "fecha": "", "comentario": ""}, {"id": 1700000000371, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "AKON", "fecha": "", "comentario": ""}, {"id": 1700000000372, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000373, "marca": "PENDIENTE", "estado": "PENDIENTE", "tarea": "CANALLITA", "fecha": "", "comentario": ""}, {"id": 1700000000374, "marca": "FUEGO MAXIMO", "estado": "PENDIENTE", "tarea": "EL ENEMIGO", "fecha": "", "comentario": ""}];
+
+function loadLocal(){try{return JSON.parse(localStorage.getItem("euforia_v3")||"null");}catch{return null;}}
+function saveLocal(){localStorage.setItem("euforia_v3",JSON.stringify(S));}
+function loadPrefs(){try{return JSON.parse(localStorage.getItem("euforia_prefs")||"null");}catch{return null;}}
+function savePrefs(){localStorage.setItem("euforia_prefs",JSON.stringify(PREFS));}
+
+let S=loadLocal()||{marcas:[...DEF_MARCAS],estados:JSON.parse(JSON.stringify(DEF_ESTADOS)),nls:IMP_NLS,tareas:IMP_TAREAS,objetivos:{},currentWeek:21};
+let PREFS=loadPrefs()||{theme:"dark",font:"default",accent:"teal",density:"normal"};
+
+// Apply prefs
+function applyPrefs(){
+  document.documentElement.setAttribute("data-theme",PREFS.theme);
+  document.documentElement.setAttribute("data-font",PREFS.font==="default"?"":PREFS.font);
+  document.documentElement.setAttribute("data-accent",PREFS.accent==="teal"?"":PREFS.accent);
+  document.documentElement.setAttribute("data-density",PREFS.density==="normal"?"":PREFS.density);
+  document.getElementById("theme-btn").textContent=PREFS.theme==="dark"?"☀":"☾";
+}
+applyPrefs();
+
+// ── SYNC ──
+let syncTimer=null,lastHash="",pendingUpdate=null;
+function setSS(s){
+  const dot=document.getElementById("sdot"),lbl=document.getElementById("slbl");
+  if(s==="ok"){dot.className="sync-dot";lbl.textContent="Sincronizado";}
+  else if(s==="syncing"){dot.className="sync-dot syncing";lbl.textContent="Guardando...";}
+  else{dot.className="sync-dot error";lbl.textContent="Error";}
+}
+function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,3000);}
+async function syncNow(){
+  setSS("syncing");
+  try{
+    await fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({action:"save_all",nls:S.nls,tareas:S.tareas,config:{marcas:S.marcas,estados:S.estados},objetivos:S.objetivos})});
+    setSS("ok");lastHash=hashState();
+  }catch(e){setSS("error");}
+}
+function hashState(){return JSON.stringify({n:Object.keys(S.nls).length,t:S.tareas.length});}
+function loadFromCloud(){
+  setSS("syncing");
+  const cb="cb_"+Date.now();
+  window[cb]=function(data){
+    delete window[cb];document.getElementById("jsonp-s")?.remove();
+    try{
+      if(data&&data.ok){
+        const incoming=data.data;
+        const newHash=JSON.stringify({n:Object.keys(incoming.nls||{}).length,t:(incoming.tareas||[]).length});
+        // Si hay diferencia con el estado actual y no es la primera carga
+        if(lastHash&&newHash!==lastHash){
+          pendingUpdate=incoming;showUpdateBanner();
+        } else {
+          applyCloudData(incoming);
+          lastHash=newHash;setSS("ok");
+        }
+      } else setSS("ok");
+    }catch(e){setSS("error");}
+  };
+  setTimeout(()=>{if(window[cb]){delete window[cb];setSS("ok");}}),8000);
+  const s=document.createElement("script");s.id="jsonp-s";s.src=API+"?action=all&callback="+cb;
+  s.onerror=()=>{setSS("ok");s.remove();};document.body.appendChild(s);
+}
+function applyCloudData(d){
+  if(d.nls&&Object.keys(d.nls).length>0)S.nls=d.nls;
+  if(d.tareas&&d.tareas.length>0)S.tareas=d.tareas;
+  if(d.config){if(d.config.marcas?.length)S.marcas=d.config.marcas;if(d.config.estados?.length)S.estados=d.config.estados;}
+  if(d.objetivos)S.objetivos=d.objetivos;
+  saveLocal();renderPage(currentPage);toast("Datos actualizados");
+}
+function showUpdateBanner(){document.getElementById("update-banner").classList.add("show");}
+function applyUpdate(){if(pendingUpdate){applyCloudData(pendingUpdate);pendingUpdate=null;}dismissUpdate();}
+function dismissUpdate(){document.getElementById("update-banner").classList.remove("show");}
+
+// Auto-poll cada 30s
+setInterval(()=>{
+  const cb="poll_"+Date.now();
+  window[cb]=function(data){
+    delete window[cb];document.getElementById("poll-s")?.remove();
+    if(!data||!data.ok)return;
+    const d=data.data;
+    const newHash=JSON.stringify({n:Object.keys(d.nls||{}).length,t:(d.tareas||[]).length});
+    if(lastHash&&newHash!==lastHash){pendingUpdate=d;showUpdateBanner();}
+  };
+  const s=document.createElement("script");s.id="poll-s";s.src=API+"?action=all&callback="+cb;
+  s.onerror=()=>s.remove();document.body.appendChild(s);
+},30000);
+
+// Sync al volver a la pestaña
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadFromCloud();});
+
+// ── THEME ──
+function toggleTheme(){PREFS.theme=PREFS.theme==="dark"?"light":"dark";applyPrefs();savePrefs();renderConfig();}
+
+// ── TOAST ──
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2000);}
+
+// ── NAV ──
+let currentPage="cal";
+const PAGES=["cal","marca","tareas","mensual","anual","config"];
+function showPage(p){
+  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".nav-tab,.mob-btn").forEach(x=>x.classList.remove("active"));
+  document.getElementById("page-"+p).classList.add("active");
+  const i=PAGES.indexOf(p);
+  document.querySelectorAll(".nav-tab")[i]?.classList.add("active");
+  document.querySelectorAll(".mob-btn")[i]?.classList.add("active");
+  currentPage=p;renderPage(p);
+}
+function renderPage(p){
+  if(p==="cal")renderCal();
+  if(p==="marca")renderMarca();
+  if(p==="tareas")renderTareas();
+  if(p==="mensual")renderMensual();
+  if(p==="anual")renderAnual();
+  if(p==="config")renderConfig();
+}
+
+// ── HELPERS ──
+function getEst(id){return S.estados.find(e=>e.id===id)||{id:"PENDIENTE",label:"PENDIENTE",bg:"#7A9E87",fg:"#fff"};}
+function badge(id){const e=getEst(id);return`<span class="badge" style="background:${e.bg};color:${e.fg}">${e.label}</span>`;}
+function isH(id){return E_HECHO.includes(id);}
+function allNLs(){
+  const all=[];
+  Object.entries(S.nls).forEach(([key,arr])=>{
+    const[sn,dia]=key.split("_");const sem=WEEKS.find(s=>s.num==parseInt(sn));if(!sem)return;
+    const di=DIAS_F.indexOf(dia);const fecha=di>=0?sem.dias[di]:null;
+    arr.forEach((nl,idx)=>all.push({...nl,semNum:parseInt(sn),dia,fecha,key,idx}));
+  });
+  return all;
+}
+
+// ── CALENDARIO ──
+let calMes="";
+function renderCal(){
+  const nav=document.getElementById("cal-pills");
+  nav.innerHTML=`<button class="pill${calMes===""?" active":""}" onclick="setCalMes('')">Todos</button>`+
+    MESES.map(m=>`<button class="pill${calMes===m?" active":""}" onclick="setCalMes('${m}')">${m}</button>`).join("");
+  const cont=document.getElementById("cal-content");cont.innerHTML="";
+  const sems=calMes?WEEKS.filter(s=>s.mes===calMes):WEEKS;
+  const today=new Date();today.setHours(0,0,0,0);
+  let mesAnt="";
+  sems.forEach(sem=>{
+    if(sem.mes!==mesAnt){
+      mesAnt=sem.mes;
+      cont.innerHTML+=`<div style="font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:6px 0 3px;border-top:1px solid var(--border);margin-top:${cont.innerHTML?"1rem":"0"}">${sem.mes} 2026</div>`;
+    }
+    const el=document.createElement("div");el.className="sem-block";
+    el.innerHTML=renderSem(sem,today);cont.appendChild(el);
+    const body=el.querySelector(`#sb-${sem.num}`),tog=el.querySelector(`#tg-${sem.num}`);
+    const isCur=sem.num===S.currentWeek;
+    const hasData=DIAS_F.some(d=>(S.nls[nlKey(sem.num,d)]||[]).length>0);
+    if(isCur||hasData){body.classList.add("open");tog.classList.add("open");}
+  });
+}
+function setCalMes(m){calMes=m;renderCal();}
+function renderSem(sem,today){
+  const nls=DIAS_F.map(d=>S.nls[nlKey(sem.num,d)]||[]);
+  const tot=nls.reduce((a,b)=>a+b.length,0);
+  const h=nls.reduce((a,b)=>a+b.filter(n=>isH(n.estado)).length,0);
+  const isCur=sem.num===S.currentWeek;
+  let days="";
+  sem.dias.forEach((dia,di)=>{
+    const isToday=dia.toDateString()===today.toDateString();
+    const list=S.nls[nlKey(sem.num,DIAS_F[di])]||[];
+    const chips=list.length?list.map((nl,ni)=>{
+      const e=getEst(nl.estado);
+      return`<div class="nl-chip" style="background:${e.bg}22;border:1px solid ${e.bg}44;color:var(--text)" onclick="openEditNL('${nlKey(sem.num,DIAS_F[di])}',${ni})">
+        <div class="nl-chip-m" style="color:${e.bg}">${nl.marca}</div>
+        <div>${nl.nombre}</div></div>`;
+    }).join(""):`<div class="empty-day">—</div>`;
+    days+=`<div>
+      <div class="day-head${isToday?" today":""}">${DIAS_C[di]}<br><span style="font-size:.58rem;opacity:.6">${fmt(dia)}</span></div>
+      <div class="day-body">${chips}<button class="add-btn" onclick="openAddNL(${sem.num},'${DIAS_F[di]}')">+ añadir</button></div>
+    </div>`;
+  });
+  return`<div class="sem-hdr${isCur?" current":""}" onclick="toggleSem(${sem.num})">
+    <div style="display:flex;align-items:center">
+      <span class="sem-num">Semana ${sem.num}</span>
+      ${isCur?`<span class="sem-tag">ACTUAL</span>`:""}
+      <span class="sem-dates">${fmt(sem.dias[0])} — ${fmt(sem.dias[6])}</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;font-size:.72rem">
+      <span style="color:var(--green);font-weight:600">${h} hechas</span>
+      <span style="color:var(--text3)">${tot} total</span>
+      <span id="tg-${sem.num}" style="color:var(--text3);transition:transform .25s;display:inline-block">▼</span>
+    </div>
+  </div>
+  <div class="sem-body" id="sb-${sem.num}"><div class="cal-grid">${days}</div></div>`;
+}
+function toggleSem(n){
+  const b=document.getElementById("sb-"+n),t=document.getElementById("tg-"+n);
+  const open=b.classList.toggle("open");
+  t.style.transform=open?"rotate(180deg)":"";
+}
+function setCurrentWeek(v){S.currentWeek=parseInt(v)||21;saveLocal();toast("Semana actual actualizada");renderCal();}
+
+// ── MODAL NL ──
+let _nlKey=null,_nlIdx=null;
+function fillNLSelects(){
+  document.getElementById("nl-marca").innerHTML=S.marcas.map(m=>`<option value="${m}">${m}</option>`).join("");
+  document.getElementById("nl-estado").innerHTML=S.estados.map(e=>`<option value="${e.id}">${e.label}</option>`).join("");
+}
+function openAddNL(sn,dia){_nlKey=nlKey(sn,dia);_nlIdx=null;fillNLSelects();document.getElementById("nl-modal-title").textContent="Nueva Newsletter";document.getElementById("nl-nombre").value="";document.getElementById("nl-del").style.display="none";document.getElementById("nl-modal").classList.add("open");}
+function openEditNL(key,idx){_nlKey=key;_nlIdx=idx;const nl=S.nls[key][idx];fillNLSelects();document.getElementById("nl-modal-title").textContent="Editar Newsletter";document.getElementById("nl-marca").value=nl.marca;document.getElementById("nl-estado").value=nl.estado;document.getElementById("nl-nombre").value=nl.nombre;document.getElementById("nl-del").style.display="inline-flex";document.getElementById("nl-modal").classList.add("open");}
+function saveNL(){const marca=document.getElementById("nl-marca").value,estado=document.getElementById("nl-estado").value,nombre=document.getElementById("nl-nombre").value.trim();if(!marca||!estado||!nombre){toast("Rellena todos los campos");return;}if(!S.nls[_nlKey])S.nls[_nlKey]=[];if(_nlIdx===null)S.nls[_nlKey].push({marca,estado,nombre});else S.nls[_nlKey][_nlIdx]={marca,estado,nombre};saveLocal();closeModal("nl-modal");toast("Guardada");scheduleSync();renderPage(currentPage);}
+function deleteNL(){S.nls[_nlKey].splice(_nlIdx,1);if(!S.nls[_nlKey].length)delete S.nls[_nlKey];saveLocal();closeModal("nl-modal");toast("Eliminada");scheduleSync();renderPage(currentPage);}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+document.getElementById("nl-modal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal("nl-modal");});
+
+// ── DASHBOARD POR MARCA ──
+let curBrand=null,curBrandMes=MESES[0];
+function renderMarca(){
+  if(!curBrand)curBrand=S.marcas[0];
+  document.getElementById("brand-pills").innerHTML=S.marcas.map(m=>
+    `<button class="brand-pill${m===curBrand?" active":""}" onclick="setBrand('${m}')">${m}</button>`
+  ).join("");
+  document.getElementById("mes-brand-pills").innerHTML=MESES.map(m=>
+    `<button class="pill${m===curBrandMes?" active":""}" onclick="setBrandMes('${m}')">${m}</button>`
+  ).join("");
+  renderBrandContent();
+}
+function setBrand(m){curBrand=m;renderMarca();}
+function setBrandMes(m){curBrandMes=m;renderMarca();}
+function renderBrandContent(){
+  const marca=curBrand,mes=curBrandMes;
+  const all=allNLs();
+  const nlsMes=all.filter(n=>n.marca===marca&&n.fecha&&mesOf(n.fecha)===mes).sort((a,b)=>a.fecha-b.fecha);
+  const tareasAll=S.tareas.filter(t=>t.marca===marca);
+  const tareasMes=tareasAll.filter(t=>{if(!t.fecha)return false;const d=new Date(t.fecha);return mesOf(d)===mes;});
+  const prev=prevMes(mes);
+  const arrastres=prev?tareasAll.filter(t=>{if(!t.fecha||isH(t.estado))return false;const d=new Date(t.fecha);return mesOf(d)===prev;}):[];
+  const nlH=nlsMes.filter(n=>isH(n.estado)).length;
+  const nlP=nlsMes.length-nlH;
+  const tH=tareasMes.filter(t=>isH(t.estado)).length;
+  const tP=tareasMes.length-tH;
+  const obj=S.objetivos[`${marca}_${mes}`]||0;
+
+  let html=`<div class="metrics" style="margin-bottom:1rem">
+    <div class="metric mv-g"><div class="metric-label">NLs enviadas</div><div class="metric-val">${nlH}</div><div class="metric-sub">de ${nlsMes.length} registradas</div></div>
+    <div class="metric mv-a"><div class="metric-label">NLs pendientes</div><div class="metric-val">${nlP}</div></div>
+    <div class="metric mv-g"><div class="metric-label">Tareas OK</div><div class="metric-val">${tH}</div><div class="metric-sub">de ${tareasMes.length}</div></div>
+    <div class="metric mv-r"><div class="metric-label">Tareas pendientes</div><div class="metric-val">${tP}</div></div>
+    ${obj>0?`<div class="metric"><div class="metric-label">Objetivo NLs</div><div class="metric-val">${obj}</div><div class="metric-sub">${nlH}/${obj} enviadas</div></div>`:""}
+  </div>`;
+
+  // Arrastres del mes anterior
+  if(arrastres.length){
+    html+=`<div class="arrastre-block">
+      <div class="arrastre-title">Pendientes de ${prev} sin completar</div>
+      ${arrastres.map(function(t){var e=getEst(t.estado);return'<div class="tarea-item"><div class="tarea-check" style="background:'+e.bg+'">'+( isH(t.estado)?"✓":"·")+'</div><div><div style="font-size:var(--fsize-sm);font-weight:500">'+t.tarea+'</div><div style="font-size:.68rem;color:var(--text3)">'+( t.fecha||"")+'</div></div></div>';}  ).join("")}
+    </div>`;
+  }
+
+  html+=`<div class="brand-dashboard">`;
+
+  // NLs del mes
+  html+=`<div class="brand-section">
+    <div class="brand-section-title">Newsletters ${mes} <span class="badge" style="background:var(--bg3);color:var(--text3)">${nlsMes.length}</span></div>
+    ${nlsMes.length===0?`<div style="color:var(--text3);font-size:var(--fsize-sm);padding:1rem 0;text-align:center">Sin newsletters registradas</div>`:
+    nlsMes.map(nl=>`<div class="nl-detail-row">
+      <div>${badge(nl.estado)}</div>
+      <div style="color:var(--text3);font-size:.72rem">${nl.fecha?fmt(nl.fecha):"—"}</div>
+      <div style="font-size:var(--fsize-sm)">${nl.nombre}</div>
+    </div>`).join("")}
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <select id="be-${marca.replace(/\s/g,"_")}" style="padding:4px 7px;border-radius:5px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.72rem;flex:0 0 auto">
+          ${S.estados.map(e=>`<option value="${e.id}">${e.label}</option>`).join("")}
+        </select>
+        <input type="date" id="bf-${marca.replace(/\s/g,"_")}" style="padding:4px 7px;border-radius:5px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.72rem;flex:0 0 auto">
+        <input type="text" id="bn-${marca.replace(/\s/g,"_")}" placeholder="Nombre NL..." style="padding:4px 7px;border-radius:5px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.72rem;flex:1;min-width:100px">
+        <button class="btn-p" style="font-size:.72rem;padding:4px 10px" onclick="addNLBrand('${marca}')">+ Añadir</button>
+      </div>
+    </div>
+  </div>`;
+
+  // Tareas del mes
+  html+=`<div class="brand-section">
+    <div class="brand-section-title">Tareas ${mes} <span class="badge" style="background:var(--bg3);color:var(--text3)">${tareasMes.length}</span></div>
+    ${tareasMes.length===0?`<div style="color:var(--text3);font-size:var(--fsize-sm);padding:1rem 0;text-align:center">Sin tareas este mes</div>`:
+    tareasMes.map(t=>{
+      const e=getEst(t.estado);
+      return`<div class="tarea-item">
+        <div class="tarea-check" style="background:${e.bg};flex-shrink:0">${isH(t.estado)?"✓":"·"}</div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+            <span style="font-size:var(--fsize-sm);font-weight:500">${t.tarea}</span>
+            ${t.tipo?`<span class="badge-type badge-${(t.tipo||"").toLowerCase()}">${t.tipo}</span>`:""}
+          </div>
+          <div style="font-size:.68rem;color:var(--text3);margin-top:1px">${badge(t.estado)} ${t.fecha||""}</div>
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  html+=`</div>`;
+  document.getElementById("brand-content").innerHTML=html;
+}
+function addNLBrand(marca){
+  const safe=marca.replace(/\s/g,"_");
+  const estado=document.getElementById(`be-${safe}`)?.value;
+  const fechaStr=document.getElementById(`bf-${safe}`)?.value;
+  const nombre=document.getElementById(`bn-${safe}`)?.value.trim();
+  if(!estado||!nombre){toast("Rellena estado y nombre");return;}
+  let semNum=null,diaFull=null;
+  if(fechaStr){const fecha=new Date(fechaStr);fecha.setHours(12);for(const sem of WEEKS){for(let i=0;i<7;i++){const d=sem.dias[i];if(d.getDate()===fecha.getDate()&&d.getMonth()===fecha.getMonth()){semNum=sem.num;diaFull=DIAS_F[i];break;}}if(semNum)break;}}
+  if(!semNum){const sm=WEEKS.find(s=>s.mes===curBrandMes);if(sm){semNum=sm.num;diaFull=DIAS_F[0];}}
+  if(!semNum){toast("Fecha fuera de rango");return;}
+  const key=nlKey(semNum,diaFull);
+  if(!S.nls[key])S.nls[key]=[];
+  S.nls[key].push({marca,estado,nombre});
+  saveLocal();toast("NL añadida");scheduleSync();renderMarca();
+}
+
+// ── TAREAS ──
+let tFiltro="all";
+function filterT(f,btn){tFiltro=f;document.querySelectorAll(".t-filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderTareas();}
+function renderTareas(){
+  const mSel=document.getElementById("t-marca-sel");const mVal=mSel?.value||"";
+  if(mSel){mSel.innerHTML=`<option value="">Todas las marcas</option>`+S.marcas.map(m=>`<option value="${m}">${m}</option>`).join("");if(mVal)mSel.value=mVal;}
+  let tareas=[...S.tareas];
+  if(tFiltro==="pend")tareas=tareas.filter(t=>!isH(t.estado));
+  if(tFiltro==="nl")tareas=tareas.filter(t=>t.tipo==="NL");
+  if(tFiltro==="work")tareas=tareas.filter(t=>t.tipo==="WORK"||!t.tipo);
+  if(tFiltro==="hoy"){const h=new Date().toISOString().split("T")[0];tareas=tareas.filter(t=>t.fecha===h);}
+  if(mVal)tareas=tareas.filter(t=>t.marca===mVal);
+  const list=document.getElementById("tareas-list");
+  if(!tareas.length){list.innerHTML=`<div style="text-align:center;padding:2rem;color:var(--text3)">Sin tareas</div>`;return;}
+  list.innerHTML=tareas.map(t=>{
+    const ri=S.tareas.findIndex(x=>x.id===t.id);
+    const e=getEst(t.estado);
+    return`<div class="t-row">
+      <select onchange="updT(${ri},'estado',this.value)" style="background:${e.bg};color:${e.fg};border:none;padding:4px 6px;border-radius:5px;font-size:.72rem;font-weight:600;cursor:pointer">
+        ${S.estados.map(est=>`<option value="${est.id}"${est.id===t.estado?" selected":""}>${est.label}</option>`).join("")}
+      </select>
+      <select onchange="updT(${ri},'marca',this.value)">
+        ${S.marcas.map(m=>`<option value="${m}"${m===t.marca?" selected":""}>${m}</option>`).join("")}
+      </select>
+      <select onchange="updT(${ri},'tipo',this.value)" style="padding:4px 6px;border-radius:5px;border:1px solid var(--border2);background:var(--input);color:var(--text);font-size:.72rem">
+        <option value="" ${!t.tipo?"selected":""}>Sin tipo</option>
+        <option value="NL" ${t.tipo==="NL"?"selected":""}>NL</option>
+        <option value="WORK" ${t.tipo==="WORK"?"selected":""}>WORK</option>
+      </select>
+      <input type="text" value="${(t.tarea||"").replace(/"/g,"&quot;")}" placeholder="Tarea..." onblur="updT(${ri},'tarea',this.value)">
+      <input type="date" value="${t.fecha||""}" onchange="updT(${ri},'fecha',this.value)" style="font-size:.72rem">
+      <button class="del-btn" onclick="delT(${ri})">✕</button>
+    </div>`;
+  }).join("");
+}
+function addTarea(){S.tareas.unshift({id:Date.now(),marca:S.marcas[0],estado:S.estados[1]?.id||"PENDIENTE",tipo:"",tarea:"",fecha:"",comentario:""});saveLocal();renderTareas();}
+function updT(i,f,v){if(S.tareas[i])S.tareas[i][f]=v;saveLocal();scheduleSync();if(f==="estado")renderTareas();}
+function delT(i){S.tareas.splice(i,1);saveLocal();scheduleSync();renderTareas();toast("Eliminada");}
+
+// ── MENSUAL ──
+let curMes=MESES[0];
+function renderMensual(){
+  document.getElementById("mensual-pills").innerHTML=MESES.map(m=>`<button class="pill${m===curMes?" active":""}" onclick="setMes('${m}')">${m}</button>`).join("");
+  const mes=curMes,all=allNLs().filter(n=>n.fecha&&mesOf(n.fecha)===mes);
+  const h=all.filter(n=>isH(n.estado)).length,p=all.filter(n=>!isH(n.estado)).length;
+  const prev=prevMes(mes);
+  const arrastresMes=prev?S.tareas.filter(t=>{if(!t.fecha||isH(t.estado))return false;const d=new Date(t.fecha);return mesOf(d)===prev;}):[];
+
+  let html=`<div class="metrics" style="margin-bottom:1rem">
+    <div class="metric mv-g"><div class="metric-label">NLs enviadas</div><div class="metric-val">${h}</div></div>
+    <div class="metric mv-a"><div class="metric-label">Pendientes</div><div class="metric-val">${p}</div></div>
+    <div class="metric"><div class="metric-label">Total NLs</div><div class="metric-val">${all.length}</div></div>
+  </div>`;
+
+  if(arrastresMes.length){
+    html+=`<div class="arrastre-block" style="margin-bottom:1rem">
+      <div class="arrastre-title">Pendientes de ${prev} sin completar (${arrastresMes.length})</div>
+      ${arrastresMes.slice(0,8).map(function(t){var e=getEst(t.estado);return'<div class="tarea-item"><div class="tarea-check" style="background:'+e.bg+'">·</div><div style="font-size:var(--fsize-sm)"><span style="font-weight:500">'+t.marca+'</span> — '+t.tarea+'</div></div>';}  ).join("")}
+      ${arrastresMes.length>8?`<div style="font-size:.7rem;color:var(--text3);padding-top:4px">+${arrastresMes.length-8} más...</div>`:""}
+    </div>`;
+  }
+
+  html+=`<div class="card" style="margin-bottom:1rem;overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Marca</th><th>Estimadas</th><th>Hechas</th><th>Pendientes</th><th>Sin registrar</th><th>%</th></tr></thead><tbody>`;
+  S.marcas.forEach(m=>{
+    const k=`${m}_${mes}`,est=S.objetivos[k]||0;
+    const nm=all.filter(n=>n.marca===m),hm=nm.filter(n=>isH(n.estado)).length,pm=nm.length-hm;
+    const sr=Math.max(0,est-(hm+pm)),pct=est>0?Math.round(hm/est*100):0;
+    if(hm+pm===0&&est===0)return;
+    html+=`<tr><td style="font-weight:500">${m}</td>
+      <td><input type="number" class="obj-input" value="${est}" min="0" max="30" onchange="setObj('${m}','${mes}',this.value)"></td>
+      <td class="num-g">${hm||"—"}</td><td class="num-a">${pm||"—"}</td><td class="num-r">${sr>0?sr:"—"}</td>
+      <td><div style="display:flex;align-items:center;gap:5px"><div class="pbar" style="width:50px"><div class="pfill" style="width:${pct}%"></div></div><span style="font-size:.68rem;color:var(--text3)">${pct}%</span></div></td>
+    </tr>`;
+  });
+  html+=`</tbody></table></div>`;
+
+  // Detalle NLs por marca
+  S.marcas.forEach(m=>{
+    const nls=all.filter(n=>n.marca===m).sort((a,b)=>a.fecha-b.fecha);
+    const tareasMarca=S.tareas.filter(t=>t.marca===m&&t.fecha&&mesOf(new Date(t.fecha))===mes);
+    if(nls.length===0&&tareasMarca.length===0)return;
+    const safe=m.replace(/\s/g,"_").replace(/[^a-zA-Z0-9_]/g,"");
+    const hm=nls.filter(n=>isH(n.estado)).length;
+    html+=`<div class="marca-nl-block">
+      <div class="mnl-hdr">
+        <span class="mnl-name">${m}</span>
+        <div style="display:flex;gap:5px">
+          <span class="badge" style="background:#2E7D3222;color:var(--green)">${hm} NL hechas</span>
+          ${tareasMarca.length?`<span class="badge" style="background:var(--bg4);color:var(--text3)">${tareasMarca.filter(t=>isH(t.estado)).length}/${tareasMarca.length} tareas</span>`:""}
+        </div>
+      </div>
+      <div class="mnl-body">
+        ${nls.map(nl=>`<div class="nl-detail-row">
+          <div>${badge(nl.estado)}</div>
+          <div style="color:var(--text3);font-size:.7rem">${nl.fecha?fmt(nl.fecha):"—"}</div>
+          <div style="font-size:var(--fsize-sm)">${nl.nombre}</div>
+        </div>`).join("")}
+        ${tareasMarca.length?`<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)">`+
+          tareasMarca.map(t=>{const e=getEst(t.estado);return`<div class="tarea-item"><div class="tarea-check" style="background:${e.bg};flex-shrink:0">${isH(t.estado)?"✓":"·"}</div><div style="font-size:.76rem">${t.tarea} ${t.tipo?`<span class="badge-type badge-${(t.tipo||"").toLowerCase()}">${t.tipo}</span>`:""} ${badge(t.estado)}</div></div>`;}  ).join("")+`</div>`:"" }
+        <div class="nl-add-row">
+          <select id="me-${safe}">
+            ${S.estados.map(e=>`<option value="${e.id}">${e.label}</option>`).join("")}
+          </select>
+          <input type="date" id="mf-${safe}">
+          <input type="text" id="mn-${safe}" placeholder="Nombre NL...">
+          <button class="btn-p" style="font-size:.72rem;padding:4px 10px;white-space:nowrap" onclick="addNLMensual('${m}')">+ NL</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById("mensual-content").innerHTML=html;
+}
+function setMes(m){curMes=m;renderMensual();}
+function setObj(m,mes,v){S.objetivos[`${m}_${mes}`]=parseInt(v)||0;saveLocal();scheduleSync();}
+function addNLMensual(marca){
+  const safe=marca.replace(/\s/g,"_").replace(/[^a-zA-Z0-9_]/g,"");
+  const estado=document.getElementById(`me-${safe}`)?.value;
+  const fechaStr=document.getElementById(`mf-${safe}`)?.value;
+  const nombre=document.getElementById(`mn-${safe}`)?.value.trim();
+  if(!estado||!nombre){toast("Rellena estado y nombre");return;}
+  let semNum=null,diaFull=null;
+  if(fechaStr){const fecha=new Date(fechaStr);fecha.setHours(12);for(const sem of WEEKS){for(let i=0;i<7;i++){const d=sem.dias[i];if(d.getDate()===fecha.getDate()&&d.getMonth()===fecha.getMonth()){semNum=sem.num;diaFull=DIAS_F[i];break;}}if(semNum)break;}}
+  if(!semNum){const sm=WEEKS.find(s=>s.mes===curMes);if(sm){semNum=sm.num;diaFull=DIAS_F[0];}}
+  if(!semNum){toast("Fecha fuera de rango");return;}
+  const key=nlKey(semNum,diaFull);
+  if(!S.nls[key])S.nls[key]=[];
+  S.nls[key].push({marca,estado,nombre});
+  saveLocal();toast("NL añadida");scheduleSync();renderMensual();
+}
+
+// ── ANUAL ──
+function renderAnual(){
+  const all=allNLs();
+  const h=all.filter(n=>isH(n.estado)).length,p=all.filter(n=>!isH(n.estado)).length;
+  const tp=S.tareas.filter(t=>!isH(t.estado)).length;
+  document.getElementById("anual-metrics").innerHTML=`
+    <div class="metric mv-g"><div class="metric-label">NLs enviadas</div><div class="metric-val">${h}</div></div>
+    <div class="metric mv-a"><div class="metric-label">En proceso</div><div class="metric-val">${p}</div></div>
+    <div class="metric"><div class="metric-label">Total NLs</div><div class="metric-val">${all.length}</div></div>
+    <div class="metric mv-r"><div class="metric-label">Tareas pend.</div><div class="metric-val">${tp}</div><div class="metric-sub">de ${S.tareas.length}</div></div>`;
+  let cards="";
+  MESES.forEach((mes,mi)=>{
+    const nls=all.filter(n=>n.fecha&&mesOf(n.fecha)===mes);
+    const hm=nls.filter(n=>isH(n.estado)).length,tot=nls.length;
+    const pct=tot>0?Math.round(hm/tot*100):0,col=MES_COLORS[mi];
+    cards+=`<div class="mes-card" onclick="setMes('${mes}');showPage('mensual')">
+      <div class="mes-card-hdr" style="background:${col}"><span class="mes-card-title">${mes}</span><span style="font-family:var(--font-display);font-size:1rem;color:#fff">${tot}</span></div>
+      <div class="mes-card-body">
+        <div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text3);margin-bottom:3px"><span>Enviadas</span><span>${hm}/${tot}</span></div>
+        <div class="pbar"><div class="pfill" style="width:${pct}%;background:${col}"></div></div>
+        <div style="display:flex;gap:10px;font-size:.72rem;margin-top:5px"><span style="color:var(--green);font-weight:600">${hm} hechas</span><span style="color:var(--text3)">${tot-hm} pend.</span></div>
+      </div></div>`;
+  });
+  document.getElementById("anual-cards").innerHTML=cards;
+  const thead=document.getElementById("anual-thead");
+  thead.innerHTML="<th>Marca</th>"+MESES.map(m=>`<th>${m.substring(0,3)}</th>`).join("")+"<th>Total</th>";
+  const tbody=document.getElementById("anual-tbody");tbody.innerHTML="";
+  let tots=new Array(MESES.length).fill(0);
+  S.marcas.forEach(m=>{
+    const cnts=MESES.map(mes=>all.filter(n=>n.marca===m&&n.fecha&&mesOf(n.fecha)===mes&&isH(n.estado)).length);
+    const t=cnts.reduce((a,b)=>a+b,0);if(t===0)return;
+    cnts.forEach((c,i)=>tots[i]+=c);
+    tbody.innerHTML+=`<tr><td style="font-weight:500">${m}</td>${cnts.map(c=>c>0?`<td class="num-g">${c}</td>`:`<td class="num-x">—</td>`).join("")}<td class="num-g">${t}</td></tr>`;
+  });
+  tbody.innerHTML+=`<tr class="total-row"><td>TOTAL</td>${tots.map(c=>`<td class="num-a">${c}</td>`).join("")}<td class="num-a">${tots.reduce((a,b)=>a+b,0)}</td></tr>`;
+}
+
+// ── CONFIG ──
+function renderConfig(){
+  document.getElementById("week-inp").value=S.currentWeek||21;
+  // Fonts
+  document.getElementById("font-opts").innerHTML=FONTS.map(f=>{
+    const active=PREFS.font===f.id;
+    const fam=f.id==="default"?"'Squada One',sans-serif":f.id==="inter"?"'Inter',sans-serif":f.id==="sora"?"'Sora',sans-serif":"'Plus Jakarta Sans',sans-serif";
+    return`<div class="font-opt${active?" active":""}" onclick="setFont('${f.id}')">
+      <div class="font-opt-name" style="font-family:${fam}">${f.name}</div>
+      <div class="font-opt-preview" style="font-family:${fam}">${f.preview}</div>
+    </div>`;
+  }).join("");
+  // Accents
+  document.getElementById("accent-opts").innerHTML=ACCENTS.map(a=>`
+    <div class="accent-opt${PREFS.accent===a.id?" active":""}" style="background:${a.color}" onclick="setAccent('${a.id}')" title="${a.label}"></div>`).join("");
+  // Density
+  document.getElementById("density-opts").innerHTML=[
+    {id:"compact",label:"Compacta"},{id:"normal",label:"Normal"},{id:"spacious",label:"Espaciada"}
+  ].map(d=>`<button class="density-opt${(PREFS.density||"normal")===d.id?" active":""}" onclick="setDensity('${d.id}')">${d.label}</button>`).join("");
+  // Marcas
+  document.getElementById("cfg-marcas").innerHTML=S.marcas.map((m,i)=>`
+    <div class="cfg-item"><div class="cfg-color" style="background:var(--bg4)"></div><span class="cfg-name">${m}</span><button class="cfg-del" onclick="delMarca(${i})">✕</button></div>`).join("");
+  // Estados
+  document.getElementById("cfg-estados").innerHTML=S.estados.map((e,i)=>`
+    <div class="cfg-item">
+      <input type="color" class="cfg-color" value="${e.bg}" onchange="updEstColor(${i},this.value)" title="Cambiar color">
+      <span class="cfg-name">${e.label}</span>
+      <span style="font-size:.65rem;color:var(--text3);font-family:monospace">${e.bg}</span>
+      <button class="cfg-del" onclick="delEstado(${i})">✕</button>
+    </div>`).join("");
+  // Objetivos
+  let oh=`<table class="tbl"><thead><tr><th>Marca</th>${MESES.map(m=>`<th style="min-width:65px">${m.substring(0,3)}</th>`).join("")}</tr></thead><tbody>`;
+  S.marcas.forEach(m=>{
+    oh+=`<tr><td style="font-weight:500;white-space:nowrap">${m}</td>`+MESES.map(mes=>{
+      const k=`${m}_${mes}`,v=S.objetivos[k]||0;
+      return`<td><input type="number" class="obj-input" value="${v}" min="0" max="30" onchange="setObj('${m}','${mes}',this.value)"></td>`;
+    }).join("")+`</tr>`;
+  });
+  oh+=`</tbody></table>`;
+  document.getElementById("cfg-obj").innerHTML=oh;
+}
+function setFont(f){PREFS.font=f;applyPrefs();savePrefs();renderConfig();toast("Tipografía actualizada");}
+function setAccent(a){PREFS.accent=a;applyPrefs();savePrefs();renderConfig();toast("Color actualizado");}
+function setDensity(d){PREFS.density=d;applyPrefs();savePrefs();renderConfig();toast("Densidad actualizada");}
+function addMarca(){const v=document.getElementById("new-marca").value.trim().toUpperCase();if(!v){toast("Escribe un nombre");return;}if(S.marcas.includes(v)){toast("Ya existe");return;}S.marcas.push(v);saveLocal();renderConfig();document.getElementById("new-marca").value="";toast(`"${v}" añadida`);scheduleSync();}
+function delMarca(i){S.marcas.splice(i,1);saveLocal();renderConfig();scheduleSync();toast("Marca eliminada");}
+function addEstado(){const lbl=document.getElementById("new-estado").value.trim().toUpperCase(),col=document.getElementById("new-estado-col").value;if(!lbl){toast("Escribe un nombre");return;}S.estados.push({id:lbl.replace(/\s+/g,"_"),label:lbl,bg:col,fg:"#fff"});saveLocal();renderConfig();document.getElementById("new-estado").value="";toast(`"${lbl}" añadido`);scheduleSync();}
+function delEstado(i){S.estados.splice(i,1);saveLocal();renderConfig();scheduleSync();toast("Estado eliminado");}
+function updEstColor(i,c){S.estados[i].bg=c;saveLocal();scheduleSync();}
+function saveAll(){saveLocal();syncNow();}
+
+// ── INIT ──
+renderCal();
+loadFromCloud();
+</script>
+</body>
+</html>
